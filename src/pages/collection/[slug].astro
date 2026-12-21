@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const items = await getCollection('collection');
+  return items.map((item) => ({
+    params: { slug: item.data.slug ?? item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+
+const rawGallery = item.data.gallery && item.data.gallery.length > 0
+  ? item.data.gallery
+  : [item.data.cover];
+
+const gallery = rawGallery.map((g) =>
+  typeof g === 'string'
+    ? { src: g, caption: '' }
+    : { src: g.src, caption: g.caption ?? '' }
+);
+
+const isCarousel = gallery.length > 1;
+---
+
+<BaseLayout title={item.data.title}>
+  <article class="exhibit">
+    <div class="container">
+      <a href="/collection" class="back">← Коллекция</a>
+
+      <div class="exhibit-grid">
+        <div class="exhibit-plate">
+          {isCarousel ? (
+            <div class="carousel">
+              <div class="carousel-row">
+                <button class="carousel-btn" id="carousel-prev" aria-label="Назад">‹</button>
+                <div class="carousel-main">
+                  <div class="carousel-stage" id="carousel-stage">
+                    <img class="carousel-img is-active" id="carousel-img-a" src={gallery[0].src} alt={item.data.title} />
+                    <img class="carousel-img" id="carousel-img-b" src={gallery[0].src} alt={item.data.title} />
+                  </div>
+                </div>
+                <button class="carousel-btn" id="carousel-next" aria-label="Вперёд">›</button>
+              </div>
+              <p class="carousel-caption" id="carousel-caption">{gallery[0].caption}</p>
+              <div class="carousel-thumbs">
+                {gallery.map((g, i) => (
+                  <button class="carousel-thumb" data-index={i}>
+                    <img src={g.src} alt={`${item.data.title} — ${i + 1}`} loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div class="plate-frame">
+              <img src={gallery[0].src} alt={item.data.title} class="plate-img" />
+            </div>
+          )}
+        </div>
+
+        <div class="exhibit-info">
+          <h1 class="exhibit-title">{item.data.title}</h1>
+
+          <dl class="label">
+            {item.data.material && (<><dt>Материал</dt><dd>{item.data.material}</dd></>)}
+            {item.data.period && (<><dt>Период</dt><dd>{item.data.period}</dd></>)}
+            {item.data.place && (<><dt>Место</dt><dd>{item.data.place}</dd></>)}
+            {item.data.size && (<><dt>Размер</dt><dd>{item.data.size}</dd></>)}
+            {item.data.series && (<><dt>Серия</dt><dd>{item.data.series}</dd></>)}
+          </dl>
+
+          <div class="exhibit-text">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+{isCarousel && (
+  <script define:vars={{ gallery }}>
+    const images = gallery;
+    let current = 0;
+
+    const imgA = document.getElementById('carousel-img-a');
+    const imgB = document.getElementById('carousel-img-b');
+    const captionEl = document.getElementById('carousel-caption');
+    const prev = document.getElementById('carousel-prev');
+    const next = document.getElementById('carousel-next');
+    const thumbs = document.querySelectorAll('.carousel-thumb');
+
+    let activeLayer = imgA;
+    let hiddenLayer = imgB;
+
+    function show(index) {
+      current = (index + images.length) % images.length;
+      hiddenLayer.src = images[current].src;
+      hiddenLayer.classList.add('is-active');
+      activeLayer.classList.remove('is-active');
+      [activeLayer, hiddenLayer] = [hiddenLayer, activeLayer];
+
+      captionEl.textContent = images[current].caption || '';
+      captionEl.style.opacity = images[current].caption ? '1' : '0';
+      thumbs.forEach((t, i) => t.classList.toggle('active', i === current));
+    }
+
+    prev?.addEventListener('click', () => show(current - 1));
+    next?.addEventListener('click', () => show(current + 1));
+    thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.index))));
+
+    imgA.src = images[0].src;
+    imgB.src = images[0].src;
+    captionEl.textContent = images[0].caption || '';
+    captionEl.style.opacity = images[0].caption ? '1' : '0';
+    thumbs[0]?.classList.add('active');
+  </script>
+)}
+
+<style>
+  .exhibit { padding: 120px 0 80px; }
+  .back {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .exhibit-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+.plate-frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: none;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  transition: transform 0.5s ease;
+  transform-origin: center;
+}
+.plate-frame:hover .plate-img {
+  transform: scale(1.04);
+}
+
+  /* карусель — без рамки */
+  .carousel { width: 100%; }
+  .carousel-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .carousel-main {
+    border: none;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  .carousel-stage {
+    position: relative;
+    width: 100%;
+    background: transparent;
+  }
+  .carousel-stage::before {
+    content: "";
+    display: block;
+    padding-top: 100%;
+  }
+ .carousel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.5s ease;
+  pointer-events: none;
+  background: transparent;
+  transform-origin: center;
+}
+.carousel-img.is-active {
+  opacity: 1;
+}
+.carousel-main:hover .carousel-img.is-active {
+  transform: scale(1.04);
+}
+
+  .carousel-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    width: 32px;
+    height: 80px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s, color 0.2s, transform 0.2s;
+  }
+  .carousel-btn:hover {
+    opacity: 1;
+    color: var(--accent);
+    transform: scale(1.15);
+  }
+
+  .carousel-caption {
+    min-height: 1.6em;
+    margin: 12px auto 8px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .carousel-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .carousel-thumb {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--line);
+    padding: 2px;
+    background: #000;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .carousel-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .carousel-thumb:hover { opacity: 1; }
+  .carousel-thumb.active {
+    border-color: var(--accent);
+    opacity: 1;
+  }
+
+  .exhibit-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .label {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 6px 16px;
+  }
+  .label dt {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .label dd { font-family: var(--font-serif); font-size: 0.95rem; }
+  .exhibit-text {
+    margin-top: 28px;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  .exhibit-text :global(p) { margin-bottom: 1em; }
+
+  @media (max-width: 900px) {
+    .exhibit-grid { grid-template-columns: 1fr; gap: 40px; }
+    .carousel-row { grid-template-columns: 1fr; }
+    .carousel-btn { width: 100%; height: 40px; font-size: 1.8rem; }
+    .carousel-btn--prev { order: 2; }
+    .carousel-btn--next { order: 3; }
+  }
+</style>

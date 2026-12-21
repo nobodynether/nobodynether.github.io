@@ -1,0 +1,266 @@
+:root {
+  --bg: #000000;
+  --text: #E8E2D6;
+  --muted: #8A8578;
+  --accent: #C9A227;
+  --bronze: #8C6A2F;
+  --line: #2A2A2A;
+  --font-serif: 'EB Garamond', Georgia, serif;
+  --font-title: 'Libre Baskerville', Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ===== Единая система для экспедиций ===== */
+
+.exp-text {
+  max-width: 820px;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.exp-text :global(p) { margin-bottom: 1.2em; }
+.exp-text :global(h2) {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 2.4em 0 1em;
+  clear: both;
+}
+
+/* одиночное фото — ширина 1100px, без обрезки */
+figure.plate {
+  margin: 32px auto;
+  max-width: 1100px;
+}
+figure.plate img {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  border: 3px solid var(--accent);
+  padding: 5px;
+  background: #000;
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+}
+figure.plate a:hover img {
+  transform: scale(1.02);
+}
+figure.plate figcaption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* широкое фото — без ограничения высоты */
+figure.plate--wide img {
+  max-height: none;
+}
+
+/* полное фото — по центру, квадрат */
+figure.plate--full {
+  max-width: 70%;
+  margin: 0 auto 36px;
+}
+figure.plate--full img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  max-height: none;
+  display: block;
+}
+
+/* пара фото — ширина 50%, высота auto */
+.plate-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 36px auto;
+  align-items: start;
+}
+.plate-row figure.plate--pair {
+  margin: 0;
+  max-width: 100%;
+}
+.plate-row figure.plate--pair img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* текст + фото рядом */
+.text-with-figure {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 32px auto;
+}
+.text-with-figure figure.plate {
+  margin: 0 !important;
+  padding: 0;
+  align-self: start;
+  max-width: 100%;
+}
+.text-with-figure figure.plate img {
+  max-height: none;
+}
+.text-with-figure .text {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+  align-self: start;
+}
+.text-with-figure .text p {
+  margin: 0 0 1.2em;
+  padding: 0;
+}
+.text-with-figure .text p:first-child {
+  margin-top: 0 !important;
+}
+.text-with-figure .text p:last-child {
+  margin-bottom: 0;
+}
+
+/* реверс */
+.text-with-figure--reverse .text { order: 1; }
+.text-with-figure--reverse figure.plate { order: 2; }
+
+/* находка — без рамки */
+figure.find {
+  margin: 40px auto;
+  text-align: center;
+}
+figure.find img {
+  max-width: 70%;
+  display: block;
+  margin: 0 auto;
+  background: #000;
+}
+figure.find figcaption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: 8px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* галерея исторических — 2×2, без рамки вокруг подписи */
+.history-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 36px auto;
+  align-items: start;
+}
+.history-item {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.history-item a {
+  display: block;
+  border: 3px solid var(--accent);
+  padding: 5px;
+  background: #000;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.history-item a:hover {
+  transform: scale(1.02);
+}
+.history-item img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.history-item figcaption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.4;
+}
+.history-item figcaption a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* мобильная версия */
+@media (max-width: 720px) {
+  figure.plate,
+  figure.plate--full {
+    max-width: 100%;
+  }
+  figure.plate--full img {
+    aspect-ratio: auto;
+    max-height: 60vh;
+  }
+  .plate-row,
+  .text-with-figure,
+  .history-gallery {
+    grid-template-columns: 1fr;
+  }
+  .text-with-figure--reverse .text,
+  .text-with-figure--reverse figure.plate {
+    order: initial;
+  }
+  figure.find img {
+    max-width: 100%;
+  }
+}

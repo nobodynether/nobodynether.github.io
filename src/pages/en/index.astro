@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="English version">
+  <section class="page">
+    <div class="container">
+      <h1 class="page-title">COMING SOON</h1>
+      <p class="page-sub">English version is under construction.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page { padding: 160px 0 80px; }
+  .page-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .page-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+</style>

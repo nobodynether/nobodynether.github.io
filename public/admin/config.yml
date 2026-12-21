@@ -1,0 +1,40 @@
+backend:
+  name: github
+  repo: твой-логин/nobodynether
+  branch: main
+
+media_folder: "public/images/expeditions"
+public_folder: "/images/expeditions"
+
+collections:
+  - name: "expeditions"
+    label: "Экспедиции"
+    folder: "src/content/expeditions"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string", required: false }
+      - { label: "Обложка", name: "cover", widget: "image" }
+      - { label: "Место", name: "place", widget: "string" }
+      - { label: "Дата", name: "date", widget: "string" }
+      - { label: "Лид", name: "lead", widget: "text", required: false }
+      - { label: "Теги", name: "tags", widget: "list", required: false }
+      - { label: "Текст", name: "body", widget: "markdown" }
+
+  - name: "collection"
+    label: "Коллекция"
+    folder: "src/content/collection"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string", required: false }
+      - { label: "Обложка", name: "cover", widget: "image" }
+      - { label: "Материал", name: "material", widget: "string", required: false }
+      - { label: "Период", name: "period", widget: "string", required: false }
+      - { label: "Место", name: "place", widget: "string", required: false }
+      - { label: "Размер", name: "size", widget: "string", required: false }
+      - { label: "Серия", name: "series", widget: "string", required: false }
+      - { label: "Теги", name: "tags", widget: "list", required: false }
+      - { label: "Текст", name: "body", widget: "markdown" }

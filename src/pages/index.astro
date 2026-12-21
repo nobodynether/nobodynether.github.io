@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const slides = [
+  '/images/expeditions/slide-1.JPG',
+  '/images/expeditions/slide-2.JPG',
+  '/images/expeditions/slide-3.JPG',
+  '/images/expeditions/slide-4.JPG',
+];
+---
+
+<BaseLayout title="nobodynether">
+  <section class="spread">
+    <div class="spread-inner">
+
+      <div class="plate">
+        <div class="plate-frame">
+          {slides.map((src, i) => (
+            <div
+              class="plate-slide"
+              style={`background-image: url(${src}); animation-delay: ${i * 6}s;`}
+            />
+          ))}
+        </div>
+        <p class="caption">ПОЛЕВЫЕ ЗАМЕТКИ · ЭКСПЕДИЦИИ · НАХОДКИ</p>
+      </div>
+
+      <div class="text">
+        <h1 class="title">NOBODY<br/>NETHER</h1>
+        <p class="subtitle">Field Notes</p>
+
+        <p class="epigraph">«персональный архив / портфолио»</p>
+
+        <nav class="contents">
+          <a href="/collection" class="contents-item">
+            <span class="num">I</span>
+            <span class="label">Коллекция</span>
+            <span class="desc">предметы и находки</span>
+          </a>
+          <a href="/expeditions" class="contents-item">
+            <span class="num">II</span>
+            <span class="label">Экспедиции</span>
+            <span class="desc">отчеты о вылазках</span>
+          </a>
+          <a href="/notes" class="contents-item">
+            <span class="num">III</span>
+            <span class="label">Заметки</span>
+            <span class="desc">полевые записи</span>
+          </a>
+          <a href="/releases" class="contents-item">
+            <span class="num">IV</span>
+            <span class="label">Релизы</span>
+            <span class="desc">результаты изысканий</span>
+          </a>
+          <a href="/portfolio" class="contents-item">
+            <span class="num">V</span>
+            <span class="label">Портфолио</span>
+            <span class="desc">избранные работы</span>
+          </a>   
+        </nav>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .spread {
+    height: calc(100vh - 64px - 46px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .spread-inner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 72px;
+    align-items: center;
+  }
+
+  .plate {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .plate-frame {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border: 5px solid var(--accent);
+    padding: 8px;
+    background: #000;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--bronze) inset;
+  }
+
+  .plate-slide {
+    position: absolute;
+    inset: 8px;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.9) saturate(0.9);
+    opacity: 0;
+    animation: fade 24s infinite;
+  }
+
+  @keyframes fade {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    40%  { opacity: 1; }
+    55%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  .caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .text {
+    max-width: 440px;
+    justify-self: start;
+  }
+
+  .title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+
+  .epigraph {
+    margin-top: 24px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.85;
+    font-size: 0.9rem;
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .contents {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contents-item {
+    display: grid;
+    grid-template-columns: 28px 1fr 150px;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    transition: border-color 0.3s;
+  }
+
+  .contents-item:hover {
+    border-color: var(--accent);
+  }
+
+  .num {
+    font-family: var(--font-title);
+    font-style: italic;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  .label {
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+  }
+
+  .desc {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 960px) {
+    .spread {
+      height: auto;
+      padding: 96px 0 48px;
+      overflow: visible;
+    }
+    .spread-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 0 24px;
+    }
+    .contents-item {
+      grid-template-columns: 24px 1fr;
+    }
+    .desc { display: none; }
+  }
+</style>

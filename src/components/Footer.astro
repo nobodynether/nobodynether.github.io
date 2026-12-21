@@ -1,0 +1,58 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-epigraph">Все авторские материалы сайта защищены. Коммерческое использование без письменного разрешения автора запрещено. Исторические изображения из открытых источников используются в некоммерческих и исследовательских целях.</span>
+    <span class="footer-meta">nobodynether — Field Notes · {year}</span>
+    <span class="footer-links">
+      <a href="https://t.me/doubtandfear" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://instagram.com/nobodynether" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:hello@nobodynether.com">Email</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 12px 40px;
+    font-family: var(--font-serif);
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-epigraph {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-links a {
+    color: var(--muted);
+  }
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 768px) {
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+  }
+</style>

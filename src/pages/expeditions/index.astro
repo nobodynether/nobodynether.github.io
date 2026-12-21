@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const items = (await getCollection('expeditions')).sort(
+  (a, b) => (a.data.date < b.data.date ? 1 : -1)
+);
+---
+
+<BaseLayout title="Экспедиции">
+  <section class="page">
+    <div class="container">
+      <header class="page-head">
+        <h1 class="page-title">ЭКСПЕДИЦИИ</h1>
+        <p class="page-sub">пейзажи и вылазки</p>
+      </header>
+
+      {items.length === 0 ? (
+        <p class="empty">Пока нет экспедиций.</p>
+      ) : (
+        <div class="feed">
+          {items.map((item) => (
+            <a href={`/expeditions/${item.data.slug ?? item.id}`} class="feed-item">
+              <div class="feed-frame">
+                <img src={item.data.cover} alt={item.data.title} loading="lazy" />
+              </div>
+              <div class="feed-meta">
+                <p class="feed-date">{item.data.date}</p>
+                <h2 class="feed-title">{item.data.title}</h2>
+                <p class="feed-place">{item.data.place}</p>
+                {item.data.lead && <p class="feed-lead">{item.data.lead}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page { padding: 120px 0 80px; }
+  .page-head { margin-bottom: 48px; }
+  .page-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .page-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .feed {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .feed-item {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .feed-frame {
+    border: 4px solid var(--accent);
+    padding: 6px;
+    background: #000;
+  }
+  .feed-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .feed-date {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .feed-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+  }
+  .feed-place {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .feed-lead {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  .empty {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .feed-item { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>

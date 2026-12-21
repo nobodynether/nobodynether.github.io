@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const items = await getCollection('portfolio');
+---
+
+<BaseLayout title="Портфолио">
+  <section class="page">
+    <div class="container">
+      <header class="page-head">
+        <h1 class="page-title">ПОРТФОЛИО</h1>
+        <p class="page-sub">избранные работы</p>
+      </header>
+
+      {items.length === 0 ? (
+        <p class="empty">Пока нет работ.</p>
+      ) : (
+        <div class="grid">
+          {items.map((item) => (
+            <a href={`/portfolio/${item.data.slug ?? item.id}`} class="card">
+              <div class="card-frame">
+                <img src={item.data.cover} alt={item.data.title} loading="lazy" />
+              </div>
+              <div class="card-meta">
+                <h2 class="card-title">{item.data.title}</h2>
+                {item.data.category && <p class="card-line">{item.data.category}</p>}
+                {item.data.year && <p class="card-line">{item.data.year}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page { padding: 120px 0 80px; }
+  .page-head { margin-bottom: 48px; }
+  .page-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .page-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 24px;
+  }
+  .card { display: block; }
+  .card-frame {
+    aspect-ratio: 4 / 5;
+    border: 3px solid var(--accent);
+    padding: 5px;
+    background: #000;
+    overflow: hidden;
+  }
+  .card-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .card:hover .card-frame img {
+    transform: scale(1.03);
+  }
+  .card-meta { margin-top: 12px; }
+  .card-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+  .card-line {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .empty {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

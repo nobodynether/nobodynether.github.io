@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="О проекте">
+  <section class="page">
+    <div class="container">
+
+      <header class="page-head">
+        <h1 class="page-title">О ПРОЕКТЕ</h1>
+        <p class="page-sub">nobodynether — Field Notes</p>
+      </header>
+
+      <div class="about-text">
+        <p class="epigraph">«видел весь мир лишь на контурных картах»</p>
+
+        <p>nobodynether — это персональный архив и портфолио. Здесь собираются находки, полевые заметки, пейзажи и вещи, которые обычно проходят мимо.</p>
+
+        <p>В «Коллекции» — предметы и фрагменты, поднятые с земли или найденные на развалинах. В «Экспедициях» — отчёты о вылазках: текст, фотографии, исторические справки. В «Заметках» — дневник процессов и наблюдений. В «Портфолио» — избранные работы.</p>
+
+        <p>Это не коммерческое портфолио в привычном смысле. Скорее — кабинет, куда складывается то, что важно сохранить.</p>
+
+        <p>Санкт-Петербург. Съёмка, тексты, исследования.</p>
+
+        <p>Все авторские тексты, фотографии и материалы сайта nobodynether (если не указано иное) принадлежат автору сайта. Они не могут быть скопированы, распространены или использованы в коммерческих целях без письменного согласия.
+
+Исторические фотографии, документы и изображения из архивов, музеев и открытых источников (в том числе с сайтов краеведческой тематики) используются исключительно в некоммерческих, исследовательских и образовательных целях — для иллюстрации исторического контекста. Источник указывается в подписи к изображению (или в тексте). Мы не претендуем на права на эти материалы и готовы убрать их по требованию правообладателя.
+</p>
+      </div>
+
+      <div class="contacts">
+        <h2 class="contacts-title">КОНТАКТЫ</h2>
+        <ul class="contacts-list">
+          <li><a href="https://instagram.com/nobodynether" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://t.me/nobodynether" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="mailto:hello@nobodynether.com">hello@nobodynether.com</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page { padding: 120px 0 80px; }
+  .page-head { margin-bottom: 48px; }
+  .page-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .page-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .about-text {
+    max-width: 720px;
+  }
+  .about-text p {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1.2em;
+  }
+  .epigraph {
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.9;
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+    margin-bottom: 2em !important;
+  }
+
+  .contacts {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    max-width: 720px;
+  }
+  .contacts-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .contacts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .contacts-list a {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .contacts-list a:hover {
+    color: var(--accent);
+  }
+</style>

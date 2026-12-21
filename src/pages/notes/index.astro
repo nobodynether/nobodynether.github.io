@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+const entries = await getCollection('notes');
+const items = await Promise.all(
+  entries
+    .sort((a, b) => (a.data.date < b.data.date ? 1 : -1))
+    .map(async (item) => ({
+      ...item,
+      Content: (await render(item)).Content,
+    }))
+);
+---
+
+<BaseLayout title="Заметки">
+  <section class="page">
+    <div class="container">
+      <header class="page-head">
+        <h1 class="page-title">ЗАМЕТКИ</h1>
+        <p class="page-sub">дневник</p>
+      </header>
+
+      {items.length === 0 ? (
+        <p class="empty">Пока нет записей.</p>
+      ) : (
+        <div class="diary">
+          {items.map((item) => (
+            <article class="entry">
+              <header class="entry-head">
+                <p class="entry-date">{item.data.date}</p>
+                <h2 class="entry-title">{item.data.title}</h2>
+              </header>
+
+              {item.data.cover && (
+                <div class="entry-cover">
+                  <img src={item.data.cover} alt={item.data.title} />
+                </div>
+              )}
+
+              <div class="entry-text">
+                <item.Content />
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page { padding: 120px 0 80px; }
+  .page-head { margin-bottom: 64px; }
+  .page-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .page-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .diary {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+  }
+
+  .entry {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .entry-head {
+    margin-bottom: 20px;
+  }
+  .entry-date {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .entry-title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+  .entry-cover {
+    margin: 20px 0;
+  }
+  .entry-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .entry-text {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  .entry-text :global(p) { margin-bottom: 1.1em; }
+  .entry-text :global(h2),
+  .entry-text :global(h3) {
+    font-family: var(--font-title);
+    font-weight: 700;
+    margin: 1.4em 0 0.6em;
+  }
+  .entry-text :global(img) { max-width: 100%; height: auto; }
+  .entry-text :global(figure) { margin: 1.5em 0; }
+
+  .empty {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+const links = [
+  { href: '/collection', label: 'Коллекция' },
+  { href: '/expeditions', label: 'Экспедиции' },
+  { href: '/notes', label: 'Заметки' },
+  { href: '/releases', label: 'Релизы' },
+  { href: '/portfolio', label: 'Портфолио' },
+  { href: '/about', label: 'О проекте' },
+];
+---
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">nobodynether</a>
+    <nav class="nav">
+      {links.map(l => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <a href="/en" class="lang">EN</a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(11,11,12,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+  }
+.nav {
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.lang {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+  @media (max-width: 768px) {
+    .nav { display: none; }
+  }
+</style>
