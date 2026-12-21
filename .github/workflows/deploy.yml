@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Install, build, and upload your site
         uses: withastro/action@v6
+          with:
+    package-manager: npm
 
   deploy:
     needs: build
