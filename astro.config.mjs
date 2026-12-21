@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://xshrunkenheadx.github.io',
-  base: '/nobodynether.github.io/',
+  site: 'https://nobodynether.github.io',
+  base: '/',
   output: 'static',
 });

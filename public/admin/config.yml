@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: твой-логин/nobodynether
+  repo: nobodynether/nobodynether.github.io
   branch: main
 
 media_folder: "public/images/expeditions"
