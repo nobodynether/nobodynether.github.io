@@ -1,5 +1,5 @@
 ---
-title: 'Серия: тестовые кадры'
+title: 'Серия: Выборг на просроченный Kodak Gold Ultra 400'
 slug: test-series
 cover: /images/expeditions/slide-1.JPG
 gallery:
@@ -14,7 +14,7 @@ gallery:
   - /images/expeditions/slide-5.JPG
 category: Пейзаж
 year: '2026'
-description: 'Короткое описание серии: четыре кадра, снятые в разных условиях.'
+description: Кадры, снятые в один из весенних выездов в Выборг
 ---
 
 Текст о серии.
