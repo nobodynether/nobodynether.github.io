@@ -102,6 +102,7 @@ const isCarousel = gallery.length > 1;
     const imgA = document.getElementById('carousel-img-a');
     const imgB = document.getElementById('carousel-img-b');
     const captionEl = document.getElementById('carousel-caption');
+    const stage = document.getElementById('carousel-stage');
     const prev = document.getElementById('carousel-prev');
     const next = document.getElementById('carousel-next');
     const thumbs = document.querySelectorAll('.carousel-thumb');
@@ -109,39 +110,54 @@ const isCarousel = gallery.length > 1;
     let activeLayer = imgA;
     let hiddenLayer = imgB;
 
+    function updateStage() {
+      if (!stage || !activeLayer) return;
+      const w = activeLayer.naturalWidth;
+      const h = activeLayer.naturalHeight;
+      if (w && h) {
+        stage.style.aspectRatio = `${w} / ${h}`;
+      }
+    }
+
     function show(index) {
       current = (index + images.length) % images.length;
 
-      // подгружаем новый кадр в скрытый слой
       hiddenLayer.src = images[current].src;
 
-      // плавный кроссфейд
       hiddenLayer.classList.add('is-active');
       activeLayer.classList.remove('is-active');
-
-      // меняем слои местами
       [activeLayer, hiddenLayer] = [hiddenLayer, activeLayer];
 
-      // подпись
       captionEl.textContent = images[current].caption || '';
       captionEl.style.opacity = images[current].caption ? '1' : '0';
 
       thumbs.forEach((t, i) => t.classList.toggle('active', i === current));
+
+      // обновляем пропорции сцены после загрузки картинки
+      if (activeLayer.complete) {
+        updateStage();
+      } else {
+        activeLayer.onload = updateStage;
+      }
     }
 
     prev?.addEventListener('click', () => show(current - 1));
     next?.addEventListener('click', () => show(current + 1));
-
     thumbs.forEach((t) => {
       t.addEventListener('click', () => show(Number(t.dataset.index)));
     });
 
-    // первичная установка
     imgA.src = images[0].src;
     imgB.src = images[0].src;
     captionEl.textContent = images[0].caption || '';
     captionEl.style.opacity = images[0].caption ? '1' : '0';
     thumbs[0]?.classList.add('active');
+
+    if (imgA.complete) {
+      updateStage();
+    } else {
+      imgA.onload = updateStage;
+    }
   </script>
 )}
 
@@ -218,11 +234,14 @@ const isCarousel = gallery.length > 1;
     overflow: hidden;
   }
 
-  /* двухслойная сцена для кроссфейда */
   .carousel-stage {
     position: relative;
     width: 100%;
     background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
   }
   .carousel-img {
     position: absolute;
@@ -236,12 +255,6 @@ const isCarousel = gallery.length > 1;
   }
   .carousel-img.is-active {
     opacity: 1;
-  }
-  /* фиксируем пропорции сцены по первому изображению */
-  .carousel-stage::before {
-    content: "";
-    display: block;
-    padding-top: 66.6667%; /* 3:2 — при желании можно 75% для 4:3 */
   }
 
   .carousel-btn {
