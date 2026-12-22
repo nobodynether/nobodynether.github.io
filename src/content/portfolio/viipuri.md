@@ -1,0 +1,31 @@
+---
+title: "Серия: Выборг на просроченный Kodak Gold Ultra 400"
+slug: "test-series"
+cover: "/images/expeditions/slide-13.JPG"
+gallery:
+  - src: "/images/expeditions/slide-2.JPG"
+    caption: "Одна из сохранившихся финских построек в окрестностях Марковиллы."
+  - src: "/images/expeditions/slide-5.JPG"
+    caption: "Водонапорная башня вблизи имения Марковилла."
+  - src: "/images/expeditions/slide-13.JPG"
+    caption: "Выборгский замок"
+  - src: "/images/expeditions/slide-14.JPG"
+    caption: "Выборгский замок"
+  - src: "/images/expeditions/slide-27.JPG"
+    caption: "Бывшее здание Выборгского отделения Банка Финляндии, 1908 г."
+  - src: "/images/expeditions/slide-18.JPG"
+    caption: "Сорвальское кладбище."
+  - src: "/images/expeditions/slide-23.JPG"
+    caption: "Сорвальское кладбище."
+  - src: "/images/expeditions/slide-24.JPG"
+    caption: "Сорвальское кладбище."
+  - src: "/images/expeditions/slide-29.JPG"
+    caption: "Кадр 4. Вечерний берег, дальний план."
+  - src: "/images/expeditions/slide-90.JPG"
+    caption: "Фундаменты на скале вблизи развязки, бывший район Папула"
+category: "Пейзаж"
+year: "2024"
+description: "Снято на полукадровый Canon Demi-EE27."
+---
+
+Текст о серии.
