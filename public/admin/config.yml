@@ -33,6 +33,7 @@ collections:
       - { label: "Заголовок", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", required: false }
       - { label: "Обложка", name: "cover", widget: "image" }
+      - { label: "Галерея", name: "gallery", widget: "list", required: false, field: { label: "Изображение", name: "src", widget: "image" } }
       - { label: "Материал", name: "material", widget: "string", required: false }
       - { label: "Период", name: "period", widget: "string", required: false }
       - { label: "Место", name: "place", widget: "string", required: false }
@@ -51,6 +52,7 @@ collections:
       - { label: "Заголовок", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", required: false }
       - { label: "Обложка", name: "cover", widget: "image" }
+      - { label: "Галерея", name: "gallery", widget: "list", required: false, field: { label: "Изображение", name: "src", widget: "image" } }
       - { label: "Категория", name: "category", widget: "string", required: false }
       - { label: "Год", name: "year", widget: "string", required: false }
       - { label: "Описание", name: "description", widget: "text", required: false }
