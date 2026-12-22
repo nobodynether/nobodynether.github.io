@@ -20,7 +20,7 @@ gallery:
   - src: "/images/expeditions/slide-24.JPG"
     caption: "Сорвальское кладбище."
   - src: "/images/expeditions/slide-29.JPG"
-    caption: "Кадр 4. Вечерний берег, дальний план."
+    caption: "Панорама Певческого Поля"
   - src: "/images/expeditions/slide-90.JPG"
     caption: "Фундаменты на скале вблизи развязки, бывший район Папула"
 category: "Пейзаж"
