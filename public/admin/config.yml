@@ -7,7 +7,6 @@ media_folder: "public/images/expeditions"
 public_folder: "/images/expeditions"
 
 collections:
-  # === Экспедиции ===
   - name: "expeditions"
     label: "Экспедиции"
     folder: "src/content/expeditions"
@@ -23,7 +22,6 @@ collections:
       - { label: "Теги", name: "tags", widget: "list", required: false }
       - { label: "Текст", name: "body", widget: "markdown" }
 
-  # === Коллекция ===
   - name: "collection"
     label: "Коллекция"
     folder: "src/content/collection"
@@ -33,7 +31,6 @@ collections:
       - { label: "Заголовок", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", required: false }
       - { label: "Обложка", name: "cover", widget: "image" }
-      - { label: "Галерея", name: "gallery", widget: "list", required: false, field: { label: "Изображение", name: "src", widget: "image" } }
       - { label: "Материал", name: "material", widget: "string", required: false }
       - { label: "Период", name: "period", widget: "string", required: false }
       - { label: "Место", name: "place", widget: "string", required: false }
@@ -42,7 +39,6 @@ collections:
       - { label: "Теги", name: "tags", widget: "list", required: false }
       - { label: "Текст", name: "body", widget: "markdown" }
 
-  # === Портфолио ===
   - name: "portfolio"
     label: "Портфолио"
     folder: "src/content/portfolio"
@@ -52,13 +48,12 @@ collections:
       - { label: "Заголовок", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", required: false }
       - { label: "Обложка", name: "cover", widget: "image" }
-      - { label: "Галерея", name: "gallery", widget: "list", required: false, field: { label: "Изображение", name: "src", widget: "image" } }
+      - { label: "Галерея", name: "gallery", widget: "list", required: false }
       - { label: "Категория", name: "category", widget: "string", required: false }
       - { label: "Год", name: "year", widget: "string", required: false }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Текст", name: "body", widget: "markdown" }
 
-  # === Заметки ===
   - name: "notes"
     label: "Заметки"
     folder: "src/content/notes"
@@ -72,7 +67,6 @@ collections:
       - { label: "Теги", name: "tags", widget: "list", required: false }
       - { label: "Текст", name: "body", widget: "markdown" }
 
-  # === Релизы ===
   - name: "releases"
     label: "Релизы"
     folder: "src/content/releases"
