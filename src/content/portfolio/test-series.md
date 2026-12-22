@@ -4,7 +4,7 @@ slug: test-series
 cover: /images/expeditions/slide-1.JPG
 gallery:
   - src: /images/expeditions/slide-1.JPG
-    caption: Кадр 1. Отель у воды, утренний свет.
+    caption: Кадр 1. Отель Дружба.
   - src: /images/expeditions/slide-2.JPG
     caption: Кадр 2. Берег, сухая трава, обрывистый спуск.
   - src: /images/expeditions/slide-3.JPG
