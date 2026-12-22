@@ -1,7 +1,7 @@
 ---
 title: 'Короткометражка: Way Of The Sword'
 slug: first-short
-year: 2025-2026
+year: 2025-2027
 format: Короткометражный фильм
 cover: /images/releases/first-short-cover.jpg
 teaser: Тизер — скоро.
