@@ -102,12 +102,35 @@ const isCarousel = gallery.length > 1;
     const imgA = document.getElementById('carousel-img-a');
     const imgB = document.getElementById('carousel-img-b');
     const captionEl = document.getElementById('carousel-caption');
+    const stage = document.getElementById('carousel-stage');
     const prev = document.getElementById('carousel-prev');
     const next = document.getElementById('carousel-next');
     const thumbs = document.querySelectorAll('.carousel-thumb');
 
     let activeLayer = imgA;
     let hiddenLayer = imgB;
+
+    function updateStage() {
+      if (!stage || !activeLayer) return;
+      const w = activeLayer.naturalWidth;
+      const h = activeLayer.naturalHeight;
+      if (!w || !h) return;
+
+      const maxH = window.innerHeight * 0.7;
+      const ratio = w / h;
+
+      if (ratio < 1) {
+        // вертикальное — высота ограничена, ширина по пропорции
+        const height = Math.min(maxH, stage.clientWidth / ratio);
+        stage.style.height = `${height}px`;
+        stage.style.aspectRatio = 'auto';
+      } else {
+        // горизонтальное — высота по ширине, но не больше maxH
+        const height = Math.min(maxH, stage.clientWidth / ratio);
+        stage.style.height = `${height}px`;
+        stage.style.aspectRatio = 'auto';
+      }
+    }
 
     function show(index) {
       current = (index + images.length) % images.length;
@@ -122,6 +145,12 @@ const isCarousel = gallery.length > 1;
       captionEl.style.opacity = images[current].caption ? '1' : '0';
 
       thumbs.forEach((t, i) => t.classList.toggle('active', i === current));
+
+      if (activeLayer.complete) {
+        updateStage();
+      } else {
+        activeLayer.onload = updateStage;
+      }
     }
 
     prev?.addEventListener('click', () => show(current - 1));
@@ -135,6 +164,14 @@ const isCarousel = gallery.length > 1;
     captionEl.textContent = images[0].caption || '';
     captionEl.style.opacity = images[0].caption ? '1' : '0';
     thumbs[0]?.classList.add('active');
+
+    if (imgA.complete) {
+      updateStage();
+    } else {
+      imgA.onload = updateStage;
+    }
+
+    window.addEventListener('resize', updateStage);
   </script>
 )}
 
@@ -176,7 +213,7 @@ const isCarousel = gallery.length > 1;
     color: var(--muted);
   }
 
-  /* одиночная работа — ограничиваем высоту, без обрезки */
+  /* одиночная работа */
   .work-single {
     max-width: 900px;
     margin: 0 auto 32px;
@@ -186,15 +223,11 @@ const isCarousel = gallery.length > 1;
     padding: 6px;
     background: #000;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 70vh;
-    max-height: 700px;
   }
   .work-single img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    max-height: 70vh;
     object-fit: contain;
     display: block;
   }
@@ -217,14 +250,12 @@ const isCarousel = gallery.length > 1;
     overflow: hidden;
   }
 
-  /* фиксированная высота сцены — все кадры вписаны без обрезки */
   .carousel-stage {
     position: relative;
     width: 100%;
-    height: 70vh;
-    max-height: 700px;
-    min-height: 320px;
     background: #000;
+    overflow: hidden;
+    transition: height 0.3s ease;
   }
   .carousel-img {
     position: absolute;
@@ -338,11 +369,6 @@ const isCarousel = gallery.length > 1;
     .carousel-thumb {
       width: 60px;
       height: 45px;
-    }
-    .carousel-stage,
-    .work-single-frame {
-      height: 60vh;
-      min-height: 240px;
     }
   }
 </style>
