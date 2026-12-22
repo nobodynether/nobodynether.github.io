@@ -14,7 +14,7 @@ gallery:
   - /images/expeditions/slide-5.JPG
 category: Пейзаж
 year: '2026'
-description: Кадры, снятые в один из весенних выездов в Выборг
+description: Кадры, снятые в один из весенних выездов в Выборг на Canon Demi-EE27
 ---
 
 Текст о серии.
